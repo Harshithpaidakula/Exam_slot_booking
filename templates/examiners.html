@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Examiners{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>Examiners</h1><p>Create and review examiner accounts.</p></div>
+<section class="card">
+    <h2>New examiner</h2>
+    <form action="/admin/examiners" method="POST">
+        <div class="form-grid">
+            <label>Full name<input name="fullname" maxlength="50" required></label>
+            <label>Username<input name="username" maxlength="80" required></label>
+            <label>Email<input name="email" type="email" maxlength="100" required></label>
+            <label>Password<input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+            <label>Department<input name="department" maxlength="50" required></label>
+            <label>Designation<input name="designation" maxlength="50" required></label>
+            <label>Employee code<input name="employee_code" maxlength="30" required></label>
+            <label>Contact details<input name="contact_details" maxlength="30"></label>
+        </div>
+        <button type="submit">Create examiner</button>
+    </form>
+</section>
+<section class="card">
+    <h2>Examiner directory ({{ examiners|length }})</h2>
+    {% if examiners %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Name</th><th>Employee code</th><th>Email</th><th>Department</th><th>Designation</th><th>Status</th></tr></thead>
+                <tbody>
+                {% for examiner in examiners %}
+                    <tr>
+                        <td><strong>{{ examiner.fullname }}</strong><small>{{ examiner.username }}</small></td>
+                        {% if examiner.examiner_profile %}
+                            <td>{{ examiner.examiner_profile.employee_code }}</td>
+                            <td>{{ examiner.email }}</td>
+                            <td>{{ examiner.examiner_profile.department }}</td>
+                            <td>{{ examiner.examiner_profile.designation }}</td>
+                        {% else %}
+                            <td>—</td><td>{{ examiner.email }}</td><td>—</td><td>—</td>
+                        {% endif %}
+                        <td><span class="badge {% if examiner.isactive %}active{% else %}inactive{% endif %}">{% if examiner.isactive %}Active{% else %}Inactive{% endif %}</span></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="empty">No examiners have been created yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}My bookings{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>My bookings</h1><p>Review your examination schedule and booking history.</p></div>
+<section class="card">
+    <h2>Booking history ({{ bookings|length }})</h2>
+    {% if bookings %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Examination</th><th>Date</th><th>Time</th><th>Booking status</th><th>Meeting link</th><th>Action</th></tr></thead>
+                <tbody>
+                {% for booking in bookings %}
+                    <tr>
+                        <td><strong>{{ booking.slot.examination.examination_name }}</strong></td>
+                        <td>{{ booking.slot.date }}</td><td>{{ booking.slot.start_time }} – {{ booking.slot.end_time }}</td>
+                        <td><span class="badge {{ booking.status|lower }}">{{ booking.status|title }}</span></td>
+                        <td>{{ booking.slot.meeting_link if booking.status|lower == 'booked' and booking.slot.meeting_link else '—' }}</td>
+                        <td>
+                            {% if booking.status|lower == 'booked' %}
+                                <form action="/student/bookings/{{ booking.booking_id }}/cancel" method="POST">
+                                    <button class="danger small-button" type="submit">Cancel</button>
+                                </form>
+                            {% else %}—{% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="empty">You have no bookings. <a href="/student/examinations">Browse examinations</a>.</p>
+    {% endif %}
+</section>
+{% endblock %}
