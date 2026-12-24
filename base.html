@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}ExamGuard{% endblock %} | ExamGuard</title>
+    {% include "common/styles.html" %}
+</head>
+<body>
+{% if user is defined and user %}
+    <div class="layout">
+        <aside class="sidebar">
+            <a class="brand" href="/dashboard"><span class="brand-mark">E</span> ExamGuard</a>
+            <p class="nav-label">{{ user.role }} workspace</p>
+            <nav>
+                <a href="/dashboard">Dashboard</a>
+                {% if user.role == "Admin" %}
+                    <a href="/admin/courses">Courses</a>
+                    <a href="/admin/examiners">Examiners</a>
+                    <a href="/admin/examinations">Examinations</a>
+                    <a href="/admin/rubrics">Evaluation criteria</a>
+                    <a href="/admin/results">Publish results</a>
+                {% elif user.role == "Examiner" %}
+                    <a href="/examiner/examinations">My examinations</a>
+                    <a href="/examiner/slots">Manage slots</a>
+                    <a href="/examiner/evaluations">Evaluations</a>
+                {% elif user.role == "Student" %}
+                    <a href="/student/examinations">Examinations</a>
+                    <a href="/student/bookings">My bookings</a>
+                    <a href="/student/results">My results</a>
+                {% endif %}
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="account">
+                    <span class="avatar">{{ user.fullname[0]|upper }}</span>
+                    <div><strong>{{ user.fullname }}</strong><small>{{ user.role }}</small></div>
+                </div>
+                <form action="/logout" method="POST">
+                    <button class="logout" type="submit">Sign out</button>
+                </form>
+            </div>
+        </aside>
+        <main class="workspace">
+            <header class="topbar">Academic Examination Management and Results Portal <span class="role">{{ user.role }}</span></header>
+            <div class="page">
+                {% if error|default('') %}<p class="alert error" role="alert">{{ error }}</p>{% endif %}
+                {% if message|default('') %}<p class="alert success" role="status">{{ message }}</p>{% endif %}
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+{% else %}
+    <main class="auth-layout">
+        <section class="auth-brand">
+            <span class="brand-mark">E</span>
+            <h1>ExamGuard</h1>
+            <p>Academic Examination Management and Results Portal</p>
+            <div class="auth-flow">
+                <div><span>1</span> Manage examinations</div>
+                <div><span>2</span> Book an examination slot</div>
+                <div><span>3</span> View published results</div>
+            </div>
+        </section>
+        <section class="auth-panel">
+            <div class="auth-card">
+                {% if error|default('') %}<p class="alert error" role="alert">{{ error }}</p>{% endif %}
+                {% if message|default('') %}<p class="alert success" role="status">{{ message }}</p>{% endif %}
+                {% block auth_content %}{% endblock %}
+            </div>
+        </section>
+    </main>
+{% endif %}
+</body>
+</html>

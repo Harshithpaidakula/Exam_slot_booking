@@ -1,0 +1,72 @@
+{% extends "common/base.html" %}
+{% block title %}Examinations{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>Examinations</h1><p>Create draft examinations, assign examiners and manage status.</p></div>
+<section class="card">
+    <h2>Create examination</h2>
+    {% if courses and examiners %}
+        <form action="/admin/examinations" method="POST">
+            <div class="form-grid">
+                <label>Examination name<input name="examination_name" maxlength="50" required></label>
+                <label>Examination type<input name="examination_type" maxlength="50" placeholder="Theory / Practical" required></label>
+                <label>Course
+                    <select name="course_id" required>
+                        <option value="">Select course</option>
+                        {% for course in courses %}
+                            <option value="{{ course.course_id }}">{{ course.course_code }} — {{ course.course_name }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>Examiner
+                    <select name="examiner_id" required>
+                        <option value="">Select examiner</option>
+                        {% for examiner in examiners %}
+                            <option value="{{ examiner.examiner_profile.examiner_id }}">{{ examiner.fullname }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>Duration<input name="duration" type="number" min="0.01" step="any" required></label>
+                <label>Maximum marks<input name="maximum_marks" type="number" min="1" required></label>
+                <label>Slot creation starts<input name="slot_creation_start_date" type="datetime-local"></label>
+                <label>Slot creation ends<input name="slot_creation_end_date" type="datetime-local"></label>
+                <label>Booking starts<input name="slot_booking_start_date" type="datetime-local"></label>
+                <label>Booking ends<input name="slot_booking_end_date" type="datetime-local"></label>
+            </div>
+            <button type="submit">Create draft</button>
+        </form>
+    {% else %}
+        <p class="empty">Create an active course and examiner before creating an examination.</p>
+    {% endif %}
+</section>
+<section class="card">
+    <h2>All examinations ({{ examinations|length }})</h2>
+    {% if examinations %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Examination</th><th>Course</th><th>Examiner</th><th>Max marks</th><th>Status</th><th>Update status</th></tr></thead>
+                <tbody>
+                {% for exam in examinations %}
+                    <tr>
+                        <td><strong>{{ exam.examination_name }}</strong><small>{{ exam.examination_type }}</small></td>
+                        <td>{{ exam.course.course_name }}</td>
+                        <td>{{ exam.examiner.user.fullname }}</td>
+                        <td>{{ exam.maximum_marks }}</td>
+                        <td><span class="badge {{ exam.status|lower }}">{{ exam.status|title }}</span></td>
+                        <td>
+                            <form class="inline" action="/admin/examinations/{{ exam.exam_id }}/status" method="POST">
+                                <select name="new_status" aria-label="New examination status">
+                                    <option value="active">Active</option><option value="inactive">Inactive</option>
+                                </select>
+                                <button class="small-button" type="submit">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="empty">No examinations yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

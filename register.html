@@ -1,0 +1,23 @@
+{% extends "common/base.html" %}
+{% block title %}Student registration{% endblock %}
+{% block auth_content %}
+<h1>Create an account</h1>
+<p>Register as a student to book examination slots.</p>
+<form action="/register" method="POST">
+    <label class="field">Full name
+        <input name="fullname" maxlength="50" autocomplete="name" required>
+    </label>
+    <label class="field">Username
+        <input name="username" minlength="3" maxlength="80" autocomplete="username" required>
+    </label>
+    <label class="field">Email
+        <input name="email" type="email" autocomplete="email" required>
+    </label>
+    <label class="field">Password
+        <input name="password" type="password" minlength="8" autocomplete="new-password" required>
+        <small>Minimum 8 characters.</small>
+    </label>
+    <button type="submit">Register</button>
+</form>
+<p class="auth-link">Already registered? <a href="/login">Sign in</a></p>
+{% endblock %}

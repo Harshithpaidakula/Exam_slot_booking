@@ -1,0 +1,43 @@
+{% extends "common/base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>Courses</h1><p>Create courses and manage their availability.</p></div>
+<section class="card">
+    <h2>Add a course</h2>
+    <form action="/admin/courses" method="POST">
+        <div class="form-grid">
+            <label>Course code<input name="course_code" maxlength="30" placeholder="CS101" required></label>
+            <label>Course name<input name="course_name" maxlength="50" placeholder="Data Structures" required></label>
+            <label>Description<input name="description" maxlength="255"></label>
+        </div>
+        <button type="submit">Add course</button>
+    </form>
+</section>
+<section class="card">
+    <h2>All courses ({{ courses|length }})</h2>
+    {% if courses %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Code</th><th>Course</th><th>Description</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                {% for course in courses %}
+                    <tr>
+                        <td><strong>{{ course.course_code }}</strong></td>
+                        <td>{{ course.course_name }}</td>
+                        <td>{{ course.description or '—' }}</td>
+                        <td><span class="badge {{ course.status|lower }}">{{ course.status|title }}</span></td>
+                        <td>
+                            <form action="/admin/courses/{{ course.course_id }}/toggle-status" method="POST">
+                                <button class="secondary small-button" type="submit">{% if course.status|lower == 'active' %}Deactivate{% else %}Activate{% endif %}</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="empty">No courses yet. Add your first course above.</p>
+    {% endif %}
+</section>
+{% endblock %}

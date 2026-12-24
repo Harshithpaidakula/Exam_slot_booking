@@ -1,0 +1,37 @@
+{% extends "common/base.html" %}
+{% block title %}Publish results{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>Examination results</h1><p>Review examiner evaluations and publish results to students.</p></div>
+<section class="card">
+    <h2>All evaluations ({{ evaluations|length }})</h2>
+    {% if evaluations %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Student</th><th>Examination</th><th>Marks</th><th>Feedback</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                {% for evaluation in evaluations %}
+                    <tr>
+                        <td>{{ evaluation.student.user.fullname }}</td>
+                        <td>{{ evaluation.booking.slot.examination.examination_name }}</td>
+                        <td><strong>{{ evaluation.total_marks }} / {{ evaluation.booking.slot.examination.maximum_marks }}</strong></td>
+                        <td>{{ evaluation.remarks or '—' }}</td>
+                        <td><span class="badge {{ evaluation.status|lower }}">{{ evaluation.status|title }}</span></td>
+                        <td>
+                            {% if evaluation.status|lower != 'published' %}
+                                <form action="/admin/results/{{ evaluation.evaluation_id }}/publish" method="POST">
+                                    <button class="small-button" type="submit">Publish</button>
+                                </form>
+                            {% else %}
+                                <span class="muted">Published</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="empty">No student evaluations are ready for review.</p>
+    {% endif %}
+</section>
+{% endblock %}
