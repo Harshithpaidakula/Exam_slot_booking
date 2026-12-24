@@ -35,7 +35,7 @@ templates = Jinja2Templates(
 def register_page(request: Request):
     return templates.TemplateResponse(
         request=request,
-        name="auth/register.html",
+        name="register.html",
         context={
             "message": None,
             "error": None
@@ -115,7 +115,7 @@ def register_student(
     if error:
         return templates.TemplateResponse(
             request=request,
-            name="auth/register.html",
+            name="register.html",
             context={
                 "message": None,
                 "error": error
@@ -142,7 +142,7 @@ def register_student(
 
     return templates.TemplateResponse(
         request=request,
-        name="auth/register.html",
+        name="register.html",
         context={
             "message": "Student registered successfully!",
             "error": None
@@ -155,7 +155,7 @@ def login_page(request: Request):
 
     return templates.TemplateResponse(
         request=request,
-        name="auth/login.html",
+        name="login.html",
         context={"error": None}
     )
 
@@ -182,7 +182,7 @@ def login_user(
     ):
         return templates.TemplateResponse(
             request=request,
-            name="auth/login.html",
+            name="login.html",
             context={"error": "Invalid username or password."},
             status_code=401
         )
@@ -234,7 +234,7 @@ def admin_dashboard(
 
     return templates.TemplateResponse(
         request=request,
-        name="common/dashboard.html",
+        name="dashboard.html",
         context={
             "user": user,
             "courses": courses
@@ -261,7 +261,7 @@ def manage_courses(
 
     return templates.TemplateResponse(
         request=request,
-        name="admin/courses.html",
+        name="courses.html",
         context={
             "request": request,
             "user": user,
@@ -293,7 +293,7 @@ def add_course(
         courses = db.query(models.Course).all()
         return templates.TemplateResponse(
             request=request,
-            name="admin/courses.html",
+            name="courses.html",
             context={
                 "request": request,
                 "user": user,
@@ -311,7 +311,7 @@ def add_course(
         courses = db.query(models.Course).all()
         return templates.TemplateResponse(
             request=request,
-            name="admin/courses.html",
+            name="courses.html",
             context={
                 "request": request,
                 "user": user,
@@ -335,7 +335,7 @@ def add_course(
 
     return templates.TemplateResponse(
         request=request,
-        name="admin/courses.html",
+        name="courses.html",
         context={
             "request": request,
             "user": user,
@@ -393,7 +393,7 @@ def manage_examiners(
     
     return templates.TemplateResponse(
         request=request,
-        name="admin/examiners.html",
+        name="examiners.html",
         context={
         "request": request,
         "user": user,
@@ -444,7 +444,7 @@ def create_examiner(
     if existing_user or existing_code:
         return templates.TemplateResponse(
             request=request,
-            name="admin/examiners.html",
+            name="examiners.html",
             context={
                 "request": request,
                 "user": user,
@@ -457,7 +457,7 @@ def create_examiner(
     if len(password) < 8:
         return templates.TemplateResponse(
             request=request,
-            name="admin/examiners.html",
+            name="examiners.html",
             context={
                 "request": request,
                 "user": user,
@@ -530,7 +530,7 @@ def manage_examinations(
 
     return templates.TemplateResponse(
         request=request,
-        name="admin/examinations.html",
+        name="examinations.html",
         context={
             "request": request,
             "user": user,
@@ -665,7 +665,7 @@ def manage_rubrics(
     rubrics = db.query(models.ExaminationRubric).all()
     return templates.TemplateResponse(
         request=request,
-        name="admin/rubrics.html",
+        name="rubrics.html",
         context={
             "request": request,
             "user": user,
@@ -704,7 +704,7 @@ def add_rubric(
     if not examination:
         return templates.TemplateResponse(
             request=request,
-            name="admin/rubrics.html",
+            name="rubrics.html",
             context={
                 "request": request,
                 "user": user,
@@ -719,7 +719,7 @@ def add_rubric(
     if not criterion_name or maximum_marks <= 0:
         return templates.TemplateResponse(
             request=request,
-            name="admin/rubrics.html",
+            name="rubrics.html",
             context={
                 "request": request,
                 "user": user,
@@ -740,7 +740,7 @@ def add_rubric(
         if not 0 <= weightage_value <= 100:
             return templates.TemplateResponse(
                 request=request,
-                name="admin/rubrics.html",
+                name="rubrics.html",
                 context={
                     "request": request,
                     "user": user,
@@ -763,7 +763,7 @@ def add_rubric(
     if current_total + maximum_marks > examination.maximum_marks:
         return templates.TemplateResponse(
             request=request,
-            name="admin/rubrics.html",
+            name="rubrics.html",
             context={
                 "request": request,
                 "user": user,
@@ -876,7 +876,7 @@ def manage_results(
 
     return templates.TemplateResponse(
         request=request,
-        name="admin/admin_results.html",
+        name="admin_results.html",
         context={
             "request": request,
             "user": user,
@@ -942,7 +942,7 @@ def examiner_dashboard(
 
     return templates.TemplateResponse(
         request=request,
-        name="common/dashboard.html",
+        name="dashboard.html",
         context={"user": user}
     )
 
@@ -975,7 +975,7 @@ def my_examinations(
 
     return templates.TemplateResponse(
         request=request,
-        name="examiner/examiner_examinations.html",
+        name="examiner_examinations.html",
         context={
             "request": request,
             "user": user,
@@ -1017,7 +1017,7 @@ def manage_slots(
     ).all()
     return templates.TemplateResponse(
         request=request,
-        name="examiner/examiner_slots.html",
+        name="examiner_slots.html",
         context={
             "request": request,
             "user": user,
@@ -1151,7 +1151,7 @@ def manage_evaluations(
 
     return templates.TemplateResponse(
         request=request,
-        name="examiner/examiner_evaluations.html",
+        name="examiner_evaluations.html",
         context={
             "request": request,
             "user": user,
@@ -1257,7 +1257,7 @@ def student_dashboard(
 
     return templates.TemplateResponse(
         request=request,
-        name="common/dashboard.html",
+        name="dashboard.html",
         context={"user": user}
     )
 
@@ -1281,7 +1281,7 @@ def available_examinations(
 
     return templates.TemplateResponse(
         request=request,
-        name="student/student_examinations.html",
+        name="student_examinations.html",
         context={
             "request": request,
             "user": user,
@@ -1325,7 +1325,7 @@ def view_available_slots(
 
     return templates.TemplateResponse(
         request=request,
-        name="student/student_slots.html",
+        name="student_slots.html",
         context={
             "request": request,
             "user": user,
@@ -1456,7 +1456,7 @@ def dashboard(
     # Show dashboard according to user's role
     return templates.TemplateResponse(
         request=request,
-        name="common/dashboard.html",
+        name="dashboard.html",
         context={"user": user}
     )
 
@@ -1504,7 +1504,7 @@ def my_bookings(
 
     return templates.TemplateResponse(
         request=request,
-        name="student/student_bookings.html",
+        name="student_bookings.html",
         context={
             "request": request,
             "user": user,
@@ -1598,7 +1598,7 @@ def student_results(
 
     return templates.TemplateResponse(
         request=request,
-        name="student/student_results.html",
+        name="student_results.html",
         context={
             "request": request,
             "user": user,
